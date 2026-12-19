@@ -1,0 +1,59 @@
+:root {
+  --chola-obsidian: #180605;
+  --chola-maroon: #2d0b09;
+  --chola-crimson: #6f1212;
+  --chola-gold-bright: #fde047;
+  --chola-gold: #eab308;
+  --chola-gold-warm: #d99b26;
+  --chola-bronze: #9a6518;
+  --chola-ivory: #fffbeb;
+  --chola-sand: #f5e6c8;
+  --chola-muted: #d9c3a3;
+
+  --font-royal: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  color-scheme: dark;
+  color: var(--chola-ivory);
+  background-color: var(--chola-obsidian);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 0%, #3b0f0c 0%, #190605 55%, #110403 100%);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+

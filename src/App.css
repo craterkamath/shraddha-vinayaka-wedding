@@ -1,0 +1,2042 @@
+/* ==========================================================================
+   CHOLA ERA ROYAL WEDDING E-INVITE — SHRADDHA & VINAYAKA
+   ========================================================================== */
+
+.chola-app-root {
+  position: relative;
+  min-height: 100svh;
+  color: var(--chola-ivory);
+}
+
+.chola-main-scroll {
+  transition: opacity 0.7s ease;
+}
+
+.chola-main-scroll.pre-entry {
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Shared Royal Buttons & Typography ---------- */
+
+.gold-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid #fef08a;
+  background: linear-gradient(135deg, #fde047 0%, #eab308 48%, #c27d12 100%);
+  color: #240804;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px rgba(234, 179, 8, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.gold-primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px rgba(234, 179, 8, 0.48);
+}
+
+.gold-primary-btn.small,
+.gold-outline-btn.small {
+  padding: 0.56rem 1rem;
+  font-size: 0.85rem;
+}
+
+.gold-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  background: rgba(36, 10, 8, 0.68);
+  color: #fef08a;
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gold-outline-btn:hover {
+  background: rgba(234, 179, 8, 0.16);
+  border-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.chola-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4.5rem 1.35rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2.6rem;
+}
+
+.chola-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fcd34d;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: var(--font-royal);
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.2;
+  margin: 0 0 0.85rem;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 55%, #d99b26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.55;
+  color: var(--chola-sand);
+  margin: 0;
+}
+
+.chola-kolam-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  color: rgba(234, 179, 8, 0.7);
+}
+
+.chola-kolam-divider .divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.65), transparent);
+}
+
+.kolam-motif-svg {
+  width: 108px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ACT I: 2D CHOLA TEMPLE GATEWAY & ZOOM-THROUGH PORTAL
+   ========================================================================== */
+
+.temple-intro-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #140504;
+}
+
+.temple-intro-backdrop-blur {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(0.42) saturate(1.3);
+  transform: scale(1.08);
+}
+
+.temple-dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.temple-dust-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, rgba(234, 179, 8, 0) 75%);
+  animation: floatMote ease-in-out infinite;
+}
+
+@keyframes floatMote {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-28px) scale(1.35);
+    opacity: 0.9;
+  }
+}
+
+.temple-stage-wrapper {
+  position: relative;
+  z-index: 3;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.temple-gateway-aspect {
+  position: relative;
+  height: min(100svh, calc(100vw * 1.5));
+  aspect-ratio: 2 / 3;
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.88);
+  overflow: hidden;
+}
+
+.temple-gateway-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Exact measured stone doorway opening (36.5%..63.3% x, 55.2%..91.9% y) */
+.temple-doorway-portal {
+  position: absolute;
+  left: 36.5%;
+  top: 55.2%;
+  width: 26.8%;
+  height: 36.7%;
+  perspective: 900px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.sanctum-inner-reveal {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #fef08a 0%, #f59e0b 48%, #7c2d12 100%);
+}
+
+.sanctum-couple-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.04) brightness(1.06);
+}
+
+.sanctum-light-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 251, 235, 0.52) 0%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* Carved Teakwood & Cast-Bronze Double Doors */
+.chola-carved-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(180deg, #4b1d0e 0%, #341208 52%, #240b04 100%);
+  border: 2px solid #d49b27;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.78);
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+}
+
+.chola-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1.5px solid #fde047;
+}
+
+.chola-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1.5px solid #fde047;
+}
+
+.door-panel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.door-brass-studs {
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed rgba(251, 191, 36, 0.55);
+  pointer-events: none;
+}
+
+.door-medallion {
+  width: 68%;
+  aspect-ratio: 1;
+  margin-bottom: 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.28) 0%, rgba(45, 11, 9, 0.88) 75%);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+}
+
+.door-crest-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.door-knocker-ring {
+  position: absolute;
+  top: 44%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid #fde047;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.door-knocker-ring.right {
+  right: 12%;
+}
+
+.door-knocker-ring.left {
+  left: 12%;
+}
+
+.temple-threshold-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 65%, #fffbeb 0%, #fde047 35%, rgba(234, 179, 8, 0) 75%);
+}
+
+/* Olai Chuvadi Proclamation Overlay on Temple Intro */
+.olai-scroll-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.olai-scroll-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 1.15rem 1.4rem;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(35, 9, 7, 0.92) 0%, rgba(58, 16, 12, 0.9) 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.72);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.75),
+    0 0 30px rgba(234, 179, 8, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.olai-invocation {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fde047;
+  margin-bottom: 0.3rem;
+}
+
+.olai-couple-names {
+  font-family: var(--font-royal);
+  font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+  margin: 0;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 65%, #eab308 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.olai-dates {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--chola-sand);
+  margin: 0.2rem 0 0.85rem;
+}
+
+.olai-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.royal-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid #fef9c3;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+  color: #240705;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.5);
+  animation: gentlePulse 2.4s infinite;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.42);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(250, 204, 21, 0.78);
+    transform: scale(1.03);
+  }
+}
+
+.royal-enter-muted-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.68rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(20, 5, 4, 0.65);
+  color: var(--chola-sand);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.olai-hint {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  color: rgba(245, 230, 200, 0.76);
+}
+
+/* ==========================================================================
+   FLOATING ROYAL NAVIGATION & RATHINAMO MUSIC BAR
+   ========================================================================== */
+
+.floating-royal-bar {
+  position: fixed;
+  top: 0.85rem;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+
+.royal-bar-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 1040px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(26, 7, 6, 0.86);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+}
+
+.music-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.85), rgba(69, 10, 10, 0.9));
+  color: #fef08a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chola-vinyl-disc {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c0705 24%, #eab308 28%, #92400e 65%, #fde047 100%);
+}
+
+.chola-vinyl-disc.spinning {
+  animation: spinDisc 3.2s linear infinite;
+}
+
+@keyframes spinDisc {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars i {
+  width: 2.5px;
+  background: #fde047;
+  border-radius: 2px;
+  animation: eqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.eq-bars i:nth-child(1) {
+  height: 6px;
+}
+.eq-bars i:nth-child(2) {
+  height: 11px;
+  animation-delay: 0.18s;
+}
+.eq-bars i:nth-child(3) {
+  height: 8px;
+  animation-delay: 0.34s;
+}
+
+@keyframes eqBounce {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+.royal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.royal-nav-link {
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--chola-sand);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.royal-nav-link:hover {
+  background: rgba(234, 179, 8, 0.18);
+  color: #fde047;
+}
+
+.royal-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  background: rgba(234, 179, 8, 0.12);
+  color: #fde047;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bar-icon-btn:hover {
+  background: rgba(234, 179, 8, 0.26);
+}
+
+/* ==========================================================================
+   ROYAL HERO COURTYARD
+   ========================================================================== */
+
+.royal-hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6.2rem 1.35rem 4rem;
+  overflow: hidden;
+}
+
+.royal-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.44) saturate(1.18);
+  transform: scale(1.03);
+}
+
+.royal-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 45%, rgba(234, 179, 8, 0.14) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(24, 6, 5, 0.65) 0%, rgba(24, 6, 5, 0.45) 55%, #180605 100%);
+}
+
+.royal-hero-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.chola-tiger-crest-pill {
+  display: inline-flex;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  background: rgba(45, 11, 9, 0.78);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fde047;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.1rem;
+}
+
+.hero-couple-heading {
+  font-family: var(--font-royal);
+  font-size: clamp(2.5rem, 5.5vw, 4.35rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 58%, #d99b26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-ampersand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78em;
+}
+
+.hero-proclamation {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2vw, 1.42rem);
+  line-height: 1.6;
+  color: #fef3c7;
+  margin: 0 0 1.4rem;
+  max-width: 600px;
+}
+
+.hero-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.6rem;
+}
+
+.hero-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(30, 8, 6, 0.75);
+  border: 1px solid rgba(234, 179, 8, 0.42);
+  color: #fde68a;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.chola-countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 108px));
+  gap: 0.75rem;
+  margin-bottom: 1.85rem;
+}
+
+.countdown-plaque {
+  padding: 0.75rem 0.5rem;
+  border-radius: 16px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(64, 14, 12, 0.88), rgba(28, 7, 6, 0.92));
+  border: 1px solid rgba(250, 204, 21, 0.52);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.countdown-num {
+  display: block;
+  font-family: var(--font-royal);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  color: #fde047;
+}
+
+.countdown-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--chola-sand);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Gilded Tanjore Arch Portrait Frame */
+.royal-hero-portrait-col {
+  display: flex;
+  justify-content: center;
+}
+
+.tanjore-arch-frame {
+  max-width: 410px;
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 190px 190px 26px 26px;
+  background: linear-gradient(145deg, #fde047 0%, #b47b18 48%, #6b3f08 100%);
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(234, 179, 8, 0.28);
+  transition: transform 0.18s ease-out;
+  cursor: pointer;
+}
+
+.tanjore-arch-crown {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2c0b07;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.tanjore-portrait-inner {
+  border-radius: 175px 175px 18px 18px;
+  overflow: hidden;
+  border: 3px solid #3c100c;
+  background: #220806;
+  aspect-ratio: 2 / 2.75;
+}
+
+.hero-couple-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tanjore-frame-caption {
+  text-align: center;
+  padding-top: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #290905;
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D MANDAPAM & KUTHUVILAKKU SHRINE
+   ========================================================================== */
+
+.mandapam-3d-shell {
+  position: relative;
+  border-radius: 28px;
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
+  overflow: hidden;
+  padding: 1.25rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  transition: background 0.5s ease;
+}
+
+.mandapam-3d-shell.sunrise-sky {
+  background: radial-gradient(circle at 50% 28%, #6b2410 0%, #2a0c08 62%, #160504 100%);
+}
+
+.mandapam-3d-shell.night-sky {
+  background: radial-gradient(circle at 50% 25%, #172554 0%, #0f172a 62%, #070b16 100%);
+}
+
+.mandapam-3d-hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.wick-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(20, 6, 5, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  color: #fef08a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.flame-complete {
+  color: #fb923c;
+  filter: drop-shadow(0 0 6px #fde047);
+}
+
+.mandapam-hud-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hud-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.45rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(20, 6, 5, 0.7);
+  color: #fde68a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hud-chip-btn:hover {
+  background: rgba(234, 179, 8, 0.22);
+}
+
+.mandapam-canvas-wrap {
+  width: 100%;
+  height: clamp(340px, 52vh, 470px);
+  cursor: grab;
+}
+
+.mandapam-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.mandapam-gesture-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(254, 243, 199, 0.78);
+  margin: 0.35rem 0 1rem;
+}
+
+.sacred-wicks-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.sacred-wick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.65rem 0.45rem;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  background: rgba(20, 6, 5, 0.68);
+  color: var(--chola-sand);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.sacred-wick-btn.lit {
+  background: linear-gradient(145deg, rgba(234, 179, 8, 0.32), rgba(180, 83, 9, 0.48));
+  border-color: #fde047;
+  color: #fffbeb;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.32);
+}
+
+.wick-tamil {
+  font-family: var(--font-royal);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fde047;
+}
+
+.wick-eng {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.mandapam-bottom-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   FOUR ROYAL CEREMONIES (CHAPTER VIEW + GRID OVERVIEW)
+   ========================================================================== */
+
+.view-mode-toggle {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-top: 1.35rem;
+  padding: 0.32rem;
+  border-radius: 999px;
+  background: rgba(34, 9, 7, 0.85);
+  border: 1px solid rgba(234, 179, 8, 0.4);
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--chola-sand);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-pill.active {
+  background: linear-gradient(135deg, #fde047, #eab308);
+  color: #240705;
+  font-weight: 700;
+}
+
+.chapter-tabs-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.chapter-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  background: rgba(34, 9, 7, 0.75);
+  color: var(--chola-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.chapter-tab-btn:hover,
+.chapter-tab-btn.selected {
+  transform: translateY(-2px);
+  background: rgba(65, 16, 13, 0.92);
+}
+
+.tab-roman {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fcd34d;
+}
+
+.tab-name {
+  font-family: var(--font-royal);
+  font-size: 1rem;
+  margin: 0.2rem 0;
+}
+
+.tab-date-short {
+  font-size: 0.76rem;
+  color: var(--chola-muted);
+}
+
+.royal-chapter-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2.2rem;
+  padding: 1.8rem;
+  border-radius: 28px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+  align-items: center;
+}
+
+.chapter-art-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid #eab308;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  aspect-ratio: 3 / 3.8;
+  background: #1a0605;
+}
+
+.art-style-ribbon {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(20, 6, 5, 0.82);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #fde047;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.chapter-couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.chapter-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-badge {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #fde047;
+  font-weight: 700;
+}
+
+.celebrate-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fef08a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chapter-title {
+  font-family: var(--font-royal);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin: 0 0 0.25rem;
+  color: #fffbeb;
+}
+
+.chapter-chola-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #fde68a;
+  margin: 0 0 0.9rem;
+}
+
+.chapter-desc {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: rgba(255, 251, 235, 0.92);
+  margin: 0 0 1.2rem;
+}
+
+.chapter-logistics-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(15, 5, 4, 0.5);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  margin-bottom: 1rem;
+}
+
+.logistic-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.logistic-icon {
+  color: #fde047;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.logistic-sub {
+  font-size: 0.8rem;
+  color: var(--chola-sand);
+}
+
+.chapter-swatches-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
+  color: #fef3c7;
+}
+
+.swatch-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fffbeb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.chapter-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.chapter-nav-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+.arrow-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(15, 5, 4, 0.42);
+  color: #fde68a;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.chapter-step-indicator {
+  font-size: 0.82rem;
+  color: var(--chola-sand);
+}
+
+/* Grid Overview Mode */
+.ceremonies-all-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ceremony-mini-card {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-card-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+}
+
+.mini-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.mini-art-badge {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(18, 5, 4, 0.84);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  font-size: 0.7rem;
+  color: #fde047;
+}
+
+.mini-card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.mini-roman {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde047;
+}
+
+.mini-card-body h3 {
+  font-family: var(--font-royal);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.mini-when,
+.mini-where {
+  font-size: 0.86rem;
+  color: #fef3c7;
+  margin: 0;
+}
+
+.mini-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+/* ==========================================================================
+   ILLUSTRATED CHOLA KINGDOM MAP
+   ========================================================================== */
+
+.kingdom-map-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.parchment-map-stage {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2.5px solid #eab308;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+}
+
+.parchment-map-img {
+  width: 100%;
+  display: block;
+}
+
+.chola-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pin-medallion {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde047, #b45309);
+  border: 2.5px solid #240705;
+  color: #240705;
+  font-family: var(--font-royal);
+  font-weight: 900;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s;
+}
+
+.chola-map-pin.active .pin-medallion,
+.chola-map-pin:hover .pin-medallion {
+  transform: scale(1.2);
+  background: #fffbeb;
+}
+
+.pin-pulse {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.5);
+  animation: mapPulse 2s infinite;
+}
+
+@keyframes mapPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.pin-label-tooltip {
+  position: absolute;
+  top: 108%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(24, 6, 5, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #fde047;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.landmark-selector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.landmark-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  background: rgba(34, 9, 7, 0.8);
+  color: var(--chola-sand);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.landmark-pill-btn.active {
+  background: rgba(234, 179, 8, 0.24);
+  border-color: #fde047;
+  color: #fffbeb;
+}
+
+.pill-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #eab308;
+  color: #240705;
+  font-weight: 800;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landmark-scroll-card {
+  padding: 1.55rem;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(54, 14, 11, 0.92), rgba(26, 7, 6, 0.95));
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+.landmark-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fde047;
+  margin-bottom: 0.45rem;
+}
+
+.landmark-chola-heading {
+  font-family: var(--font-royal);
+  font-size: 1.45rem;
+  margin: 0 0 0.35rem;
+}
+
+.landmark-ceremonies-tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.16);
+  color: #fde68a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.landmark-venue-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 600;
+  color: #fffbeb;
+  margin-bottom: 0.75rem;
+}
+
+.landmark-tip {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--chola-sand);
+  margin: 0 0 1.25rem;
+}
+
+/* ==========================================================================
+   DRESS CODE LOOKBOOK & PLAYFUL COUPLE QUIZ
+   ========================================================================== */
+
+.play-zone-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.chola-ornate-panel {
+  padding: 1.75rem;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(46, 12, 10, 0.9), rgba(22, 6, 5, 0.94));
+  border: 1.5px solid rgba(234, 179, 8, 0.48);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+.panel-header-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panel-header-inline .chola-eyebrow {
+  margin: 0;
+}
+
+.gold-icon {
+  color: #fde047;
+}
+
+.panel-title {
+  font-family: var(--font-royal);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  margin: 0.5rem 0 0.45rem;
+}
+
+.panel-desc {
+  font-size: 0.9rem;
+  color: var(--chola-sand);
+  margin: 0 0 1.15rem;
+}
+
+.dress-ceremony-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.dress-tab-pill {
+  padding: 0.44rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.36);
+  background: rgba(18, 5, 4, 0.65);
+  color: var(--chola-sand);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dress-tab-pill.active {
+  background: linear-gradient(135deg, #fde047, #eab308);
+  color: #240705;
+  font-weight: 700;
+}
+
+.dress-visual-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.95rem;
+  border-radius: 18px;
+  background: rgba(16, 4, 3, 0.55);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  margin-bottom: 1rem;
+}
+
+.dress-prop-thumb {
+  width: 84px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid #eab308;
+  flex-shrink: 0;
+}
+
+.dress-when {
+  font-size: 0.74rem;
+  color: #fde047;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dress-copy h3 {
+  font-family: var(--font-royal);
+  font-size: 1.12rem;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.dress-copy p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--chola-sand);
+  margin: 0;
+}
+
+.swatch-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.silk-swatch-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  background: rgba(16, 4, 3, 0.55);
+  color: var(--chola-ivory);
+  text-align: left;
+  cursor: pointer;
+}
+
+.silk-color-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fffbeb;
+  flex-shrink: 0;
+}
+
+.silk-color-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.silk-color-hex {
+  font-size: 0.72rem;
+  color: #fde047;
+}
+
+/* Couple Quiz Styles */
+.quiz-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #fde047;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.quiz-question-text {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+  color: #fffbeb;
+}
+
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  background: rgba(18, 5, 4, 0.65);
+  color: var(--chola-ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  border-color: #fde047;
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.quiz-option-btn.correct {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.24);
+}
+
+.quiz-option-btn.picked-other {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(234, 179, 8, 0.22);
+  color: #fde047;
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.opt-label {
+  flex: 1;
+  font-size: 0.88rem;
+}
+
+.quiz-reveal-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+.quiz-reaction-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid #fde047;
+  flex-shrink: 0;
+}
+
+.quiz-reveal-copy p {
+  font-size: 0.85rem;
+  margin: 0 0 0.55rem;
+  color: #fef3c7;
+}
+
+.quiz-result-box {
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+.quiz-final-art {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 3px solid #fde047;
+  margin-bottom: 0.8rem;
+}
+
+.quiz-score-pill {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.22);
+  color: #fde047;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.quiz-rank-title {
+  font-family: var(--font-royal);
+  font-size: 1.28rem;
+  margin: 0.65rem 0 0.4rem;
+}
+
+.quiz-rank-sub {
+  font-size: 0.88rem;
+  color: var(--chola-sand);
+  margin: 0 0 1.1rem;
+}
+
+/* ==========================================================================
+   OLAI CHUVADI RSVP & LIVE BLESSINGS WALL
+   ========================================================================== */
+
+.rsvp-blessings-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.olai-rsvp-form {
+  padding: 1.8rem;
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(56, 15, 11, 0.92), rgba(25, 7, 5, 0.96));
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.form-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #fde68a;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  background: rgba(15, 4, 3, 0.75);
+  color: #fffbeb;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #fde047;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2);
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0.85rem;
+}
+
+.event-checkbox-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event-check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.38);
+  background: rgba(15, 4, 3, 0.65);
+  color: var(--chola-sand);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.event-check-chip.checked {
+  background: rgba(234, 179, 8, 0.25);
+  border-color: #fde047;
+  color: #fffbeb;
+  font-weight: 600;
+}
+
+.rsvp-submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.3rem;
+}
+
+.blessings-wall-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.share-invite-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.85), rgba(68, 26, 8, 0.9));
+  border: 1px solid rgba(250, 204, 21, 0.55);
+}
+
+.share-invite-banner h3 {
+  font-family: var(--font-royal);
+  font-size: 1.08rem;
+  margin: 0 0 0.2rem;
+}
+
+.share-invite-banner p {
+  font-size: 0.82rem;
+  color: var(--chola-sand);
+  margin: 0;
+}
+
+.blessings-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.blessing-leaf-card {
+  padding: 1.15rem 1.3rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(48, 22, 9, 0.86), rgba(26, 9, 6, 0.92));
+  border: 1px solid rgba(234, 179, 8, 0.42);
+}
+
+.blessing-leaf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  color: #fde047;
+}
+
+.blessing-stamp {
+  font-size: 0.72rem;
+  color: var(--chola-muted);
+}
+
+.blessing-quote {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: #fffbeb;
+  margin: 0 0 0.65rem;
+}
+
+.blessing-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.blessing-ev-tag {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde68a;
+}
+
+/* ==========================================================================
+   FALLING PETALS OVERLAY & FOOTER
+   ========================================================================== */
+
+.petal-shower-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 85;
+  overflow: hidden;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 65% 35% 70% 30% / 55% 65% 35% 45%;
+}
+
+.petal-mallipoo {
+  background: radial-gradient(circle at 35% 35%, #ffffff, #fef9c3);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.45);
+}
+
+.petal-marigold {
+  background: radial-gradient(circle at 35% 35%, #fde047, #f97316);
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+}
+
+.petal-rose {
+  background: radial-gradient(circle at 35% 35%, #fb7185, #be123c);
+}
+
+.petal-gold {
+  background: linear-gradient(135deg, #fef08a, #eab308);
+  border-radius: 50%;
+}
+
+.chola-royal-footer {
+  text-align: center;
+  padding: 3.5rem 1.25rem 4.5rem;
+  border-top: 1px solid rgba(234, 179, 8, 0.28);
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 3, 2, 0.9) 100%);
+}
+
+.footer-ornament {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: #fde047;
+  text-transform: uppercase;
+}
+
+.footer-couple {
+  font-family: var(--font-royal);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  margin: 0.45rem 0 0.25rem;
+  background: linear-gradient(180deg, #fffbeb, #eab308);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-dates {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--chola-sand);
+  margin: 0 0 0.35rem;
+}
+
+.footer-hashtag {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  color: #fde68a;
+  font-size: 0.82rem;
+  margin: 0.35rem 0 0.9rem;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: rgba(217, 195, 163, 0.72);
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE & TABLET)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .royal-hero-grid,
+  .royal-chapter-card,
+  .kingdom-map-layout,
+  .play-zone-grid,
+  .rsvp-blessings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .royal-hero-portrait-col {
+    order: -1;
+  }
+
+  .tanjore-arch-frame {
+    max-width: 310px;
+  }
+
+  .chapter-tabs-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sacred-wicks-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .chola-section {
+    padding: 3.2rem 1rem;
+  }
+
+  .royal-bar-inner {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .royal-nav-links {
+    display: none;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .chola-countdown-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sacred-wicks-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-row-two,
+  .swatch-cards-grid,
+  .ceremonies-all-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-label-tooltip {
+    display: none;
+  }
+}
+
